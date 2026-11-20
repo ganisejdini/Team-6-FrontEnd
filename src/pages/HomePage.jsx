@@ -5,6 +5,7 @@ import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
 import InteractiveMap from '../components/InteractiveMap';
 import ExperienceCard from '../components/ExperienceCard';
+import AddUserModal from '../components/AddUserModal';
 import { getExperiences } from '../api/experiences';
 
 export default function HomePage() {
@@ -13,6 +14,8 @@ export default function HomePage() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [loading, setLoading] = useState(true);
+  const [isAddUserModalOpen, setIsAddUserModalOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
 
   useEffect(() => {
     loadExperiences();
@@ -44,9 +47,14 @@ export default function HomePage() {
     );
   });
 
+  const handleUserAdded = (userId) => {
+    setToastMessage('Mutual follower added successfully!');
+    setTimeout(() => setToastMessage(''), 3000);
+  };
+
   return (
     <div className="home-page-container">
-      <Navbar />
+      <Navbar onAddUserClick={() => setIsAddUserModalOpen(true)} />
 
       <SearchBar value={search} onChange={setSearch} />
 
@@ -91,6 +99,21 @@ export default function HomePage() {
           </div>
         )}
       </div>
+
+      {/* Add User / Mutual Followers Modal (Mockup M-9, M-11) */}
+      <AddUserModal
+        isOpen={isAddUserModalOpen}
+        onClose={() => setIsAddUserModalOpen(false)}
+        onAddUser={handleUserAdded}
+        existingParticipants={[]}
+      />
+
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="toast-notification">
+          {toastMessage}
+        </div>
+      )}
     </div>
   );
 }
