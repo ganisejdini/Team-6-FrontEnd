@@ -81,7 +81,7 @@ function App() {
         }}
       />
     );
-  const props = { ...model, run };
+  const props = { ...model, run, busy };
   return (
     <>
       <header>

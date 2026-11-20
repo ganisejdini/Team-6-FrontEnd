@@ -62,11 +62,11 @@ export function Members({ items, users, run }) {
     </>
   );
 }
-export default function Details({ items, users, me, run }) {
+export default function Details({ items, users, me, run, busy }) {
   const { id } = useParams(),
     navigate = useNavigate();
   const [editing, setEditing] = useState(''),
-    [deleting, setDeleting] = useState(false);
+    [deleteId, setDeleteId] = useState(null);
   const item = items.find((entry) => entry.id === id);
   if (!item)
     return (
@@ -107,6 +107,38 @@ export default function Details({ items, users, me, run }) {
         <MapPin size={16} />
         {item.location} · {item.date} · {item.visibility}
       </p>
+      {owner && (
+        <div className="actions experience-delete">
+          {deleteId === id ? (
+            <>
+              <p>Delete this experience and its photos and comments?</p>
+              <button
+                className="danger"
+                disabled={busy}
+                onClick={() =>
+                  run(async () => {
+                    await api('delete', path);
+                    navigate('/', { replace: true });
+                  }, 'Experience deleted')
+                }
+              >
+                Confirm deletion
+              </button>
+              <button disabled={busy} onClick={() => setDeleteId(null)}>
+                Cancel
+              </button>
+            </>
+          ) : (
+            <button
+              className="danger"
+              disabled={busy}
+              onClick={() => setDeleteId(id)}
+            >
+              Delete experience
+            </button>
+          )}
+        </div>
+      )}
       <div className="split">
         <div className="stack">
           <section className="panel">
@@ -309,20 +341,6 @@ export default function Details({ items, users, me, run }) {
           </label>
           <button>Send report</button>
         </form>
-        {owner && (
-          <button
-            className="danger"
-            onClick={() => {
-              if (!deleting) return setDeleting(true);
-              run(async () => {
-                await api('delete', path);
-                navigate('/');
-              }, 'Experience deleted');
-            }}
-          >
-            {deleting ? 'Confirm deletion' : 'Delete experience'}
-          </button>
-        )}
       </details>
     </>
   );
