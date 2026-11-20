@@ -540,7 +540,27 @@ img {
 }
 
 .landing-logo-card {
-  margin-bottom: 60px;
+  margin-bottom: 40px;
+}
+
+.landing-logo-img {
+  width: 250px;
+  max-width: 85%;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.signin-logo-img {
+  width: 170px;
+  max-width: 65%;
+  height: auto;
+  margin: 0 auto 12px auto;
+  display: block;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 .landing-brand-title {

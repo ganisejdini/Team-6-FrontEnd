@@ -40,12 +40,7 @@ export default function SignInPage() {
   return (
     <div className="signin-page-container">
       <div className="signin-logo-header">
-        <svg viewBox="0 0 100 100" width="80" height="80">
-          <rect x="10" y="10" width="80" height="80" rx="16" fill="#e3f2fd" stroke="#1a237e" strokeWidth="4" />
-          <circle cx="50" cy="50" r="10" fill="#1a237e" />
-          <circle cx="50" cy="50" r="4" fill="#ffffff" />
-        </svg>
-        <h1 className="landing-brand-title" style={{ fontSize: '2rem' }}>PinStory</h1>
+        <img src="/logo.png" alt="PinStory - Map your moments" className="signin-logo-img" />
       </div>
 
       <div className="signin-form-card card">
