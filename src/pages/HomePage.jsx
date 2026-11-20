@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
-import MapPlaceholder from '../components/MapPlaceholder';
+import InteractiveMap from '../components/InteractiveMap';
 import ExperienceCard from '../components/ExperienceCard';
 import { getExperiences } from '../api/experiences';
 
@@ -57,10 +57,11 @@ export default function HomePage() {
 
       <div className="section-block">
         <h3 className="section-title-blue">Your PinStory</h3>
-        <MapPlaceholder
+        <InteractiveMap
           experiences={filtered}
           onPinClick={(id) => navigate(`/experience/${id}`)}
           onAddClick={() => navigate('/create-experience')}
+          height="230px"
         />
       </div>
 

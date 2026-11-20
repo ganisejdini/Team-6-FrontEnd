@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import SearchBar from '../components/SearchBar';
-import MapPlaceholder from '../components/MapPlaceholder';
+import InteractiveMap from '../components/InteractiveMap';
 import { createExperience } from '../api/experiences';
 
 export default function CreateExperiencePage() {
@@ -53,9 +53,9 @@ export default function CreateExperiencePage() {
 
       <SearchBar value="" onChange={() => {}} />
 
-      {/* Mini Map view */}
-      <div style={{ marginBottom: '16px' }}>
-        <MapPlaceholder experiences={[]} />
+      {/* Interactive Map view */}
+      <div style={{ margin: '0 16px 16px 16px' }}>
+        <InteractiveMap experiences={[]} height="160px" zoom={13} />
       </div>
 
       <div className="card create-exp-card">
