@@ -15,6 +15,23 @@ Open http://localhost:5173. The sign-in form is prefilled for Katie's demo accou
 
 The API defaults to http://localhost:3000/api. For another address, copy `.env.example` to `.env`, set `VITE_API_URL` and restart Vite. Set the backend's `FRONTEND_ORIGIN` to the exact browser origin. The map uses Leaflet and OpenStreetMap tiles and requires internet access for its basemap.
 
+## Frontend E2E tests
+
+Install the test dependency and Chromium:
+
+```sh
+npm install --save-dev @playwright/test
+npx playwright install chromium
+```
+
+Start the matching backend and run the Frontend 2 profile happy-path test:
+
+```sh
+npm run test:e2e
+```
+
+Set `PLAYWRIGHT_BASE_URL` and `VITE_API_URL` to test a deployed frontend and backend. The test verifies sign-in, profile editing, saving and persistence after a page reload.
+
 Choose **Create an account** to register with a new email and password. New accounts last until the backend restarts. To remove an experience you created, open it and select **Delete experience**, then **Confirm deletion**.
 
 ## Try the four main flows
