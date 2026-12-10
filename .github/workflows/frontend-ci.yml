@@ -33,12 +33,14 @@ jobs:
       - name: Wake Render backend
         run: curl --silent --max-time 90 "$VITE_API_URL/experiences" > /dev/null || true
 
+      # Το frontend τρέχει στο http://localhost:5173 (ίδια διεύθυνση με το baseUrl του Cypress),
+      # γιατί το backend στο Render δέχεται αιτήματα από αυτή τη διεύθυνση (FRONTEND_ORIGIN).
       - name: Build and run Cypress E2E tests
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           build: npm run build
-          start: npm run preview -- --host 127.0.0.1 --port 5173 --strictPort
-          wait-on: 'http-get://127.0.0.1:5173'
+          start: npm run preview -- --port 5173 --strictPort
+          wait-on: 'http://localhost:5173'
           wait-on-timeout: 120
 
   deploy:
