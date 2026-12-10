@@ -1,0 +1,60 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Build & Run Cypress E2E Tests
+    runs-on: ubuntu-latest
+    env:
+      VITE_API_URL: ${{ secrets.VITE_API_URL || vars.VITE_API_URL || 'https://team-6-backend-31y7.onrender.com/api' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Wake Render backend
+        run: curl --silent --max-time 90 "$VITE_API_URL/experiences" > /dev/null || true
+
+      - name: Build and run Cypress E2E tests
+        uses: cypress-io/github-action@v6
+        with:
+          build: npm run build
+          start: npm run preview -- --host 127.0.0.1 --port 5173 --strictPort
+          wait-on: 'http-get://127.0.0.1:5173'
+          wait-on-timeout: 120
+
+  deploy:
+    name: Deploy Frontend to Render
+    needs: e2e
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger Render deploy for the tested commit
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo '::error::Set the RENDER_DEPLOY_HOOK_URL repository secret.'
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 60 --output /dev/null \
+            --get --data-urlencode "ref=$GITHUB_SHA" "$RENDER_DEPLOY_HOOK_URL"

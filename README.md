@@ -17,20 +17,19 @@ The API defaults to http://localhost:3000/api. For another address, copy `.env.e
 
 ## Frontend E2E tests
 
-Install the test dependency and Chromium:
+Install dependencies (including Cypress):
 
 ```sh
-npm install --save-dev @playwright/test
-npx playwright install chromium
+npm ci
 ```
 
-Start the matching backend and run the Frontend 2 profile happy-path test:
+Start the frontend (`npm run dev`) and run the Cypress E2E suite (covering two happy paths and an unhappy path across Login, Explore, Create, Details and Profile):
 
 ```sh
-npm run test:e2e
+npm run cypress:run
 ```
 
-Set `PLAYWRIGHT_BASE_URL` and `VITE_API_URL` to test a deployed frontend and backend. The test verifies sign-in, profile editing, saving and persistence after a page reload.
+Set `VITE_API_URL` (e.g. `https://team-6-backend-31y7.onrender.com/api`) to test against the deployed backend on Render.
 
 Choose **Create an account** to register with a new email and password. New accounts last until the backend restarts. To remove an experience you created, open it and select **Delete experience**, then **Confirm deletion**.
 
