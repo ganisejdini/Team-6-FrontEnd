@@ -124,6 +124,8 @@ dist
 
 # Stores Visual Studio Code versions used for testing Visual Studio Code extensions
 .vscode-test
+playwright-report/
+test-results/
 
 # pnpm
 .pnpm-store

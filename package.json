@@ -7,8 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+<<<<<<< HEAD
     "cypress:open": "cypress open",
     "cypress:run": "cypress run"
+=======
+    "test:e2e": "playwright test"
+>>>>>>> artemis
   },
   "engines": {
     "node": ">=22.12"
@@ -22,6 +26,7 @@
     "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@vitejs/plugin-react": "^5.2.0",
     "cypress": "^15.21.2",
     "vite": "^7.3.8"
