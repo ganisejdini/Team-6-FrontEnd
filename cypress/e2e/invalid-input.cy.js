@@ -24,13 +24,14 @@ describe('Unhappy path: λάθος δεδομένα', () => {
   });
 
   it('η σύνδεση με λάθος κωδικό εμφανίζει μήνυμα σφάλματος', () => {
+    cy.wakeBackend();
     cy.visit('/');
     cy.get('input[name="email"]').clear().type('katie@pinstory.example');
     cy.get('input[name="password"]').clear().type('WrongPassword123');
     cy.contains('button', 'Sign in').click();
 
     // Εμφανίζεται μήνυμα λάθους από το backend και ο χρήστης μένει στη σύνδεση
-    cy.get('[role="alert"]', { timeout: 90000 })
+    cy.get('[role="alert"]', { timeout: 30000 })
       .should('be.visible')
       .and('contain', 'Incorrect email or password');
     cy.contains('h2', 'Sign in').should('be.visible');
