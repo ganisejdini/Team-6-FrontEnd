@@ -21,7 +21,13 @@ export default function PinMap({ items = [], onOpen, onPick, position }) {
     view.on('click', (e) =>
       callbacks.current.onPick?.([e.latlng.lat, e.latlng.lng]),
     );
-    return () => view.remove();
+    return () => {
+      // Σταματάμε τυχόν κίνηση (zoom/pan) πριν αφαιρεθεί ο χάρτης,
+      // αλλιώς το Leaflet πετάει σφάλμα '_leaflet_pos' σε χάρτη που δεν υπάρχει.
+      view.stop();
+      view.off();
+      view.remove();
+    };
   }, []);
   const signature = JSON.stringify(
     items.map(({ id, title, lat, lng }) => [id, title, lat, lng]),
@@ -60,7 +66,7 @@ export default function PinMap({ items = [], onOpen, onPick, position }) {
       });
     }
     if (points.length && !place)
-      view.fitBounds(points, { padding: [45, 45], maxZoom: 15 });
+      view.fitBounds(points, { padding: [45, 45], maxZoom: 15, animate: false });
     return () => layer.remove();
   }, [signature, selected]);
   return <div className="map" aria-label="Experience map" ref={element} />;

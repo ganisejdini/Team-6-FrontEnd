@@ -15,6 +15,22 @@ Open http://localhost:5173. The sign-in form is prefilled for Katie's demo accou
 
 The API defaults to http://localhost:3000/api. For another address, copy `.env.example` to `.env`, set `VITE_API_URL` and restart Vite. Set the backend's `FRONTEND_ORIGIN` to the exact browser origin. The map uses Leaflet and OpenStreetMap tiles and requires internet access for its basemap.
 
+## Frontend E2E tests
+
+Install dependencies (including Cypress):
+
+```sh
+npm ci
+```
+
+Start the frontend (`npm run dev`) and run the Cypress E2E suite (covering two happy paths and an unhappy path across Login, Explore, Create, Details and Profile):
+
+```sh
+npm run cypress:run
+```
+
+Set `VITE_API_URL` (e.g. `https://team-6-backend-31y7.onrender.com/api`) to test against the deployed backend on Render.
+
 Choose **Create an account** to register with a new email and password. New accounts last until the backend restarts. To remove an experience you created, open it and select **Delete experience**, then **Confirm deletion**.
 
 ## Try the four main flows
